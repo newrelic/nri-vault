@@ -76,7 +76,7 @@ vault policy write newrelic newrelic.hcl
 
 ### Install Steps
 
-1. Download a [pre-generated binary](https://github.com/newrelic/nri-hashicorp-vault/releases) for your OS or build from source (see [Building](#building))
+1. Download a [pre-generated binary](https://github.com/newrelic/nri-vault/releases) for your OS or build from source (see [Building](#building))
 2. Copy the integration binary (`nri-vault`) to `/var/db/newrelic-infra/custom-integrations/`
 3. Copy the [sample configuration](vault-config.yml) to `/etc/newrelic-infra/integrations.d/`
 4. Set required environment variables (see [Configuration](#configuration))
@@ -215,7 +215,7 @@ FROM Metric SELECT sum(vault_cache_hit) AS 'total hits'
 WHERE prometheus_type = 'counter' TIMESERIES
 
 -- Cache hit rate per minute
-FROM Metric SELECT rate(sum(vault_cache_hit), 1 minute) AS 'hits/min' 
+FROM Metric SELECT rate(sum(vault_cache_hit), 1 minute) AS 'hits/min'
 WHERE prometheus_type = 'counter' TIMESERIES
 
 -- Token creation count (cumulative-count)
@@ -241,7 +241,7 @@ FROM Metric SELECT latest(vault_raft_storage_bolt_spill_time_sum) / latest(vault
 FACET database TIMESERIES
 
 -- Get a specific percentile (e.g., 99th)
-FROM Metric SELECT latest(vault_raft_storage_bolt_spill_time) 
+FROM Metric SELECT latest(vault_raft_storage_bolt_spill_time)
 WHERE quantile = '0.99' FACET database TIMESERIES
 
 -- Rate of operations per second
@@ -251,7 +251,7 @@ FACET database TIMESERIES
 
 ## Dashboard
 
-A sample dashboard JSON is available in [dashboards/dashboard.json](dashboards/vault-example.json). To import it into New Relic:
+A sample dashboard JSON is available in [dashboards/dashboard.json](dashboards/dashboard.json). To import it into New Relic:
 
 1. Edit all occurrences of the `accountIds` field in the json (ctrl+f -> search for 123 -> replace with your NR accountId that you are importing to)
 2. [Follow these instructions](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/dashboards-charts-import-export-data/#import-json)
@@ -276,10 +276,10 @@ A sample dashboard JSON is available in [dashboards/dashboard.json](dashboards/v
    ```bash
    # Check file exists and permissions/owner
    ls -la /etc/vault/token
-   
+
    # Verify the Infrastructure agent user can read it (skip if agent runs as root)
    sudo -u nri-agent cat /etc/vault/token
-   
+
    # Test the token is valid
    curl -H "X-Vault-Token: $(cat /etc/vault/token)" "http://127.0.0.1:8200/v1/sys/metrics?format=prometheus" | head -20
    ```
