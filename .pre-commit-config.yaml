@@ -7,7 +7,7 @@ repos:
   rev: v6.0.0
   hooks:
   - id: check-added-large-files
-  - id: check-byte-order-marker
+  - id: fix-byte-order-marker
   - id: check-executables-have-shebangs
   - id: check-json
   - id: check-shebang-scripts-are-executable
@@ -20,7 +20,15 @@ repos:
   rev: v1.0.6
   hooks:
   - id: go-vet
-  - id: go-static-check # install https://staticcheck.io/docs/
+- repo: local
+  hooks:
+  - id: go-staticcheck
+    name: go staticcheck
+    entry: staticcheck
+    language: system
+    types: [go]
+    pass_filenames: false
+    args: ["./..."]
 - repo: https://github.com/alessandrojcm/commitlint-pre-commit-hook
   rev: v9.23.0
   hooks:
@@ -28,3 +36,4 @@ repos:
     stages:
     - commit-msg
     additional_dependencies: ['@commitlint/config-conventional']
+
