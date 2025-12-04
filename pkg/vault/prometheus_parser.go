@@ -191,12 +191,3 @@ func (p *PrometheusParser) extractLabels(pairs []*dto.LabelPair) map[string]stri
 func isValidValue(v float64) bool {
 	return !math.IsNaN(v) && !math.IsInf(v, 0)
 }
-
-// copyLabels creates a copy of a labels map.
-func copyLabels(src map[string]string) map[string]string {
-	dst := make(map[string]string, len(src))
-	for k, v := range src {
-		dst[k] = v
-	}
-	return dst
-}

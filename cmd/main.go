@@ -12,7 +12,7 @@ import (
 
 const (
 	IntegrationName    = "com.newrelic.labs.hashicorp-vault"
-	IntegrationVersion = "0.1.0"
+	IntegrationVersion = "0.1.1"
 	EntityType         = "vault-server"
 )
 
