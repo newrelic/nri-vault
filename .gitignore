@@ -1,0 +1,8 @@
+bin/*
+bin
+.DS_STORE
+.env
+dist/
+__tools/
+*.local.*
+.github/copilot-instructions.md

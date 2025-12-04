@@ -1,0 +1,750 @@
+{
+  "name": "Hashicorp Vault",
+  "description": null,
+  "permissions": "PUBLIC_READ_WRITE",
+  "pages": [
+    {
+      "guid": "MTQ4MjAzNnxWSVp8REFTSEJPQVJEfDQ1NDcyMjEz",
+      "name": "Hashicorp Vault",
+      "description": null,
+      "widgets": [
+        {
+          "id": "505607590",
+          "title": null,
+          "layout": {
+            "column": 1,
+            "row": 1,
+            "width": 2,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.markdown"
+          },
+          "rawConfiguration": {
+            "text": "![Vault](https://images.seeklogo.com/logo-png/48/1/hashicorp-vault-logo-png_seeklogo-487532.png)\n\n\n## [Key Vault Metrics](https://developer.hashicorp.com/vault/docs/internals/telemetry/key-metrics)"
+          }
+        },
+        {
+          "id": "505627005",
+          "title": "Vault State",
+          "layout": {
+            "column": 3,
+            "row": 1,
+            "width": 10,
+            "height": 3
+          },
+          "linkedEntityGuids": [],
+          "visualization": {
+            "id": "viz.billboard"
+          },
+          "rawConfiguration": {
+            "dataFormatters": [],
+            "facet": {
+              "showOtherSeries": false
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "FROM VaultHealthSample SELECT latest(initialized) as 'Initialized', latest(sealed) as 'Sealed', latest(is_leader) as 'Is Leader'"
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            },
+            "thresholdsWithSeriesOverrides": {
+              "thresholds": [
+                {
+                  "from": 1,
+                  "severity": "success",
+                  "to": 1
+                },
+                {
+                  "from": 0,
+                  "severity": "critical",
+                  "to": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "505630449",
+          "title": "Logins Trend",
+          "layout": {
+            "column": 1,
+            "row": 4,
+            "width": 4,
+            "height": 2
+          },
+          "linkedEntityGuids": [],
+          "visualization": {
+            "id": "viz.line"
+          },
+          "rawConfiguration": {
+            "facet": {
+              "showOtherSeries": false
+            },
+            "legend": {
+              "enabled": true
+            },
+            "markers": {
+              "displayedTypes": {
+                "criticalViolations": false,
+                "deployments": true,
+                "relatedDeployments": true,
+                "warningViolations": false
+              }
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "FROM Metric SELECT rate(sum(vault_core_handle_login_request_count), 1 minute) AS 'logins/min' where metricName = 'vault_core_handle_login_request_count' TIMESERIES"
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            },
+            "thresholds": {
+              "isLabelVisible": true
+            },
+            "yAxisLeft": {
+              "zero": true
+            },
+            "yAxisRight": {
+              "zero": true
+            }
+          }
+        },
+        {
+          "id": "505632418",
+          "title": "Latency (99th Percentile) Login Requests Trend",
+          "layout": {
+            "column": 5,
+            "row": 4,
+            "width": 4,
+            "height": 2
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.line"
+          },
+          "rawConfiguration": {
+            "facet": {
+              "showOtherSeries": false
+            },
+            "legend": {
+              "enabled": true
+            },
+            "markers": {
+              "displayedTypes": {
+                "criticalViolations": false,
+                "deployments": true,
+                "relatedDeployments": true,
+                "warningViolations": false
+              }
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "FROM Metric SELECT latest(vault_core_handle_login_request) AS 'p99 latency (ms)' \nWHERE metricName = 'vault_core_handle_login_request' and quantile = '0.99' TIMESERIES"
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            },
+            "thresholds": {
+              "isLabelVisible": true
+            },
+            "yAxisLeft": {
+              "zero": true
+            },
+            "yAxisRight": {
+              "zero": true
+            }
+          }
+        },
+        {
+          "id": "505630584",
+          "title": "Request Trend",
+          "layout": {
+            "column": 9,
+            "row": 4,
+            "width": 4,
+            "height": 2
+          },
+          "linkedEntityGuids": [],
+          "visualization": {
+            "id": "viz.line"
+          },
+          "rawConfiguration": {
+            "facet": {
+              "showOtherSeries": false
+            },
+            "legend": {
+              "enabled": true
+            },
+            "markers": {
+              "displayedTypes": {
+                "criticalViolations": false,
+                "deployments": true,
+                "relatedDeployments": true,
+                "warningViolations": false
+              }
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "FROM Metric SELECT rate(sum(vault_core_handle_request_count), 1 minute) as 'requests/min' where metricName = 'vault_core_handle_request_count' TIMESERIES "
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            },
+            "thresholds": {
+              "isLabelVisible": true
+            },
+            "yAxisLeft": {
+              "zero": true
+            },
+            "yAxisRight": {
+              "zero": true
+            }
+          }
+        },
+        {
+          "id": "505632613",
+          "title": "Tokens created/min Trend",
+          "layout": {
+            "column": 1,
+            "row": 6,
+            "width": 4,
+            "height": 2
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.line"
+          },
+          "rawConfiguration": {
+            "facet": {
+              "showOtherSeries": false
+            },
+            "legend": {
+              "enabled": true
+            },
+            "markers": {
+              "displayedTypes": {
+                "criticalViolations": false,
+                "deployments": true,
+                "relatedDeployments": true,
+                "warningViolations": false
+              }
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "FROM Metric SELECT rate(sum(vault_token_creation), 1 minute) AS 'tokens/min' TIMESERIES "
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            },
+            "thresholds": {
+              "isLabelVisible": true
+            },
+            "yAxisLeft": {
+              "zero": true
+            },
+            "yAxisRight": {
+              "zero": true
+            }
+          }
+        },
+        {
+          "id": "505634136",
+          "title": " Tota leases eligible for eventual expiry",
+          "layout": {
+            "column": 5,
+            "row": 6,
+            "width": 4,
+            "height": 2
+          },
+          "linkedEntityGuids": [],
+          "visualization": {
+            "id": "viz.billboard"
+          },
+          "rawConfiguration": {
+            "billboardSettings": {
+              "visual": {
+                "alignment": "stacked"
+              }
+            },
+            "facet": {
+              "showOtherSeries": false
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "FROM Metric SELECT latest(vault_expire_num_leases) as 'Total Leases' where metricName = 'vault_expire_num_leases' TIMESERIES "
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            }
+          }
+        },
+        {
+          "id": "505635077",
+          "title": "Avg Token Renewal Time",
+          "layout": {
+            "column": 9,
+            "row": 6,
+            "width": 4,
+            "height": 2
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.billboard"
+          },
+          "rawConfiguration": {
+            "facet": {
+              "showOtherSeries": false
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "SELECT filter(average(vault_expire_renew_token_sum), where metricName = 'vault_expire_renew_token_sum') / filter(average(vault_expire_renew_token_count), where metricName = 'vault_expire_renew_token_count') AS 'Avg Renewal Time (ms)' FROM Metric "
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            }
+          }
+        },
+        {
+          "id": "505635093",
+          "title": "Raft Storage Operation Latency (ms)",
+          "layout": {
+            "column": 1,
+            "row": 8,
+            "width": 6,
+            "height": 2
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.line"
+          },
+          "rawConfiguration": {
+            "facet": {
+              "showOtherSeries": false
+            },
+            "legend": {
+              "enabled": true
+            },
+            "markers": {
+              "displayedTypes": {
+                "criticalViolations": false,
+                "deployments": true,
+                "relatedDeployments": true,
+                "warningViolations": false
+              }
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "SELECT \n  average(vault_raft_get_sum) / average(vault_raft_get_count) AS 'GET (ms)',\n  average(vault_raft_list_sum) / average(vault_raft_list_count) AS 'LIST (ms)'\nFROM Metric \nTIMESERIES AUTO"
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            },
+            "thresholds": {
+              "isLabelVisible": true
+            },
+            "yAxisLeft": {
+              "zero": true
+            },
+            "yAxisRight": {
+              "zero": true
+            }
+          }
+        },
+        {
+          "id": "505635148",
+          "title": "Storage operation throughput",
+          "layout": {
+            "column": 7,
+            "row": 8,
+            "width": 6,
+            "height": 2
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.line"
+          },
+          "rawConfiguration": {
+            "facet": {
+              "showOtherSeries": false
+            },
+            "legend": {
+              "enabled": true
+            },
+            "markers": {
+              "displayedTypes": {
+                "criticalViolations": false,
+                "deployments": true,
+                "relatedDeployments": true,
+                "warningViolations": false
+              }
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "SELECT \n  rate(sum(vault_raft_get_count), 1 minute) AS 'GET ops/min',\n  rate(sum(vault_raft_list_count), 1 minute) AS 'LIST ops/min'\nFROM Metric\nTIMESERIES AUTO"
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            },
+            "thresholds": {
+              "isLabelVisible": true
+            },
+            "yAxisLeft": {
+              "zero": true
+            },
+            "yAxisRight": {
+              "zero": true
+            }
+          }
+        },
+        {
+          "id": "505635183",
+          "title": "Audit Log failures",
+          "layout": {
+            "column": 1,
+            "row": 10,
+            "width": 4,
+            "height": 2
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.line"
+          },
+          "rawConfiguration": {
+            "facet": {
+              "showOtherSeries": false
+            },
+            "legend": {
+              "enabled": true
+            },
+            "markers": {
+              "displayedTypes": {
+                "criticalViolations": false,
+                "deployments": true,
+                "relatedDeployments": true,
+                "warningViolations": false
+              }
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "SELECT \n  latest(vault_audit_log_request_failure) AS 'Request Failures',\n  latest(vault_audit_log_response_failure) AS 'Response Failures'\nFROM Metric\nTIMESERIES AUTO"
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            },
+            "thresholds": {
+              "isLabelVisible": true
+            },
+            "yAxisLeft": {
+              "zero": true
+            },
+            "yAxisRight": {
+              "zero": true
+            }
+          }
+        },
+        {
+          "id": "505635214",
+          "title": "Goroutine Count (memory leak indicator)",
+          "layout": {
+            "column": 5,
+            "row": 10,
+            "width": 4,
+            "height": 2
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.stacked-bar"
+          },
+          "rawConfiguration": {
+            "facet": {
+              "showOtherSeries": false
+            },
+            "legend": {
+              "enabled": true
+            },
+            "markers": {
+              "displayedTypes": {
+                "criticalViolations": false,
+                "deployments": true,
+                "relatedDeployments": true,
+                "warningViolations": false
+              }
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "SELECT latest(vault_runtime_num_goroutines) AS 'Goroutines'\nFROM Metric \nTIMESERIES AUTO"
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            },
+            "thresholds": {
+              "isLabelVisible": true
+            }
+          }
+        },
+        {
+          "id": "505635243",
+          "title": "Memory Usage",
+          "layout": {
+            "column": 9,
+            "row": 10,
+            "width": 4,
+            "height": 2
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.line"
+          },
+          "rawConfiguration": {
+            "facet": {
+              "showOtherSeries": false
+            },
+            "legend": {
+              "enabled": true
+            },
+            "markers": {
+              "displayedTypes": {
+                "criticalViolations": false,
+                "deployments": true,
+                "relatedDeployments": true,
+                "warningViolations": false
+              }
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "SELECT \n  latest(vault_runtime_alloc_bytes) / 1e6 AS 'Allocated (MB)',\n  latest(vault_runtime_sys_bytes) / 1e6 AS 'System Memory (MB)'\nFROM Metric \nTIMESERIES AUTO"
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            },
+            "thresholds": {
+              "isLabelVisible": true
+            },
+            "yAxisLeft": {
+              "zero": true
+            },
+            "yAxisRight": {
+              "zero": true
+            }
+          }
+        },
+        {
+          "id": "505635431",
+          "title": "Garbage Collection Pressure",
+          "layout": {
+            "column": 1,
+            "row": 12,
+            "width": 4,
+            "height": 2
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.line"
+          },
+          "rawConfiguration": {
+            "facet": {
+              "showOtherSeries": false
+            },
+            "legend": {
+              "enabled": true
+            },
+            "markers": {
+              "displayedTypes": {
+                "criticalViolations": false,
+                "deployments": true,
+                "relatedDeployments": true,
+                "warningViolations": false
+              }
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "SELECT \n  latest(vault_runtime_total_gc_runs) AS 'Total GC Runs',\n  latest(vault_runtime_total_gc_pause_ns) / 1e6 AS 'Total GC Pause (ms)'\nFROM Metric \nTIMESERIES AUTO\n"
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            },
+            "thresholds": {
+              "isLabelVisible": true
+            },
+            "yAxisLeft": {
+              "zero": true
+            },
+            "yAxisRight": {
+              "zero": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "guid": "MTQ4MjAzNnxWSVp8REFTSEJPQVJEfDQ1NDc0Njkz",
+      "name": "Flex Reported Events",
+      "description": null,
+      "widgets": [
+        {
+          "id": "505639168",
+          "title": null,
+          "layout": {
+            "column": 1,
+            "row": 1,
+            "width": 6,
+            "height": 1
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.markdown"
+          },
+          "rawConfiguration": {
+            "text": "# [sys/health](https://developer.hashicorp.com/vault/api-docs/system/health) [sys/replication/status](https://developer.hashicorp.com/vault/api-docs/system/replication#check-status) [sys/seal-status](https://developer.hashicorp.com/vault/api-docs/system/seal-status)\n"
+          }
+        },
+        {
+          "id": "505637142",
+          "title": "Health Data",
+          "layout": {
+            "column": 1,
+            "row": 2,
+            "width": 12,
+            "height": 3
+          },
+          "linkedEntityGuids": [],
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "facet": {
+              "showOtherSeries": false
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "FROM VaultHealthSample SELECT * "
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            }
+          }
+        },
+        {
+          "id": "505637122",
+          "title": "Replication Data",
+          "layout": {
+            "column": 1,
+            "row": 5,
+            "width": 12,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "facet": {
+              "showOtherSeries": false
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "FROM VaultReplicationSample SELECT * "
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            }
+          }
+        },
+        {
+          "id": "505637145",
+          "title": "Seal Data",
+          "layout": {
+            "column": 1,
+            "row": 8,
+            "width": 12,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "facet": {
+              "showOtherSeries": false
+            },
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  123
+                ],
+                "query": "FROM VaultSealSample SELECT * "
+              }
+            ],
+            "platformOptions": {
+              "ignoreTimeRange": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variables": []
+}
