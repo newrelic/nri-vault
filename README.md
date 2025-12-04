@@ -76,7 +76,7 @@ vault policy write newrelic newrelic.hcl
 
 ### Install Steps
 
-1. Download a [pre-generated binary](https://github.com/newrelic/nri-hashicorp-vault/releases) for your OS or build from source (see [Building](#building))
+1. Download a [pre-generated binary](https://github.com/newrelic/nri-vault/releases) for your OS or build from source (see [Building](#building))
 2. Copy the integration binary (`nri-vault`) to `/var/db/newrelic-infra/custom-integrations/`
 3. Copy the [sample configuration](vault-config.yml) to `/etc/newrelic-infra/integrations.d/`
 4. Set required environment variables (see [Configuration](#configuration))
@@ -251,7 +251,7 @@ FACET database TIMESERIES
 
 ## Dashboard
 
-A sample dashboard JSON is available in [dashboards/dashboard.json](dashboards/vault-example.json). To import it into New Relic:
+A sample dashboard JSON is available in [dashboards/dashboard.json](dashboards/dashboard.json). To import it into New Relic:
 
 1. Edit all occurrences of the `accountIds` field in the json (ctrl+f -> search for 123 -> replace with your NR accountId that you are importing to)
 2. [Follow these instructions](https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/dashboards-charts-import-export-data/#import-json)
