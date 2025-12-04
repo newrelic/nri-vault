@@ -9,7 +9,7 @@ macos-arm:
 
 macos-intel:
 	GOOS=darwin GOARCH=amd64 go build -o $(BIN)/macos-amd64/$(OUT) $(MAIN)
-	
+
 linux-arm:
 	GOOS=linux GOARCH=arm64 go build -o $(BIN)/linux-arm64/$(OUT) $(MAIN)
 

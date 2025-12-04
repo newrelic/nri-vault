@@ -21,20 +21,20 @@ integrations:
 
       ## Vault server address
       VAULT_ADDR: "http://127.0.0.1:8200"
-      
+
       ## Set to "true" if Vault is configured to allow unauthenticated metrics access
       ## When true, VAULT_TOKEN is not required
       UNAUTH_METRICS_ACCESS_ENABLED: "false"
-      
+
       ## Vault token for authentication (required if UNAUTH_METRICS_ACCESS_ENABLED is false)
       ## You can provide the token directly via VAULT_TOKEN or provide a path to a file
-      ## VAULT_TOKEN: "hvs.your-token-here" 
+      ## VAULT_TOKEN: "hvs.your-token-here"
       VAULT_TOKEN_FILE: "/etc/vault/token" # Path to file containing the Vault token (recommended)
-      
+
       ## Comma-separated list of metric names to exclude from collection (optional)
       ## Useful for reducing data volume or ignoring unneeded metrics
       # METRICS_TO_IGNORE: "vault_autopilot_failure_tolerance,vault_raft_compactLogs_count"
-      
+
       ## Comma-separated list of label names to exclude from metric attributes (optional)
       ## WARNING: This removes the label from metrics but does NOT aggregate them.
       ## Only use for labels that don't differentiate metric series (e.g., redundant hostname labels).

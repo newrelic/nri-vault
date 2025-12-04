@@ -215,7 +215,7 @@ FROM Metric SELECT sum(vault_cache_hit) AS 'total hits'
 WHERE prometheus_type = 'counter' TIMESERIES
 
 -- Cache hit rate per minute
-FROM Metric SELECT rate(sum(vault_cache_hit), 1 minute) AS 'hits/min' 
+FROM Metric SELECT rate(sum(vault_cache_hit), 1 minute) AS 'hits/min'
 WHERE prometheus_type = 'counter' TIMESERIES
 
 -- Token creation count (cumulative-count)
@@ -241,7 +241,7 @@ FROM Metric SELECT latest(vault_raft_storage_bolt_spill_time_sum) / latest(vault
 FACET database TIMESERIES
 
 -- Get a specific percentile (e.g., 99th)
-FROM Metric SELECT latest(vault_raft_storage_bolt_spill_time) 
+FROM Metric SELECT latest(vault_raft_storage_bolt_spill_time)
 WHERE quantile = '0.99' FACET database TIMESERIES
 
 -- Rate of operations per second
@@ -276,10 +276,10 @@ A sample dashboard JSON is available in [dashboards/dashboard.json](dashboards/d
    ```bash
    # Check file exists and permissions/owner
    ls -la /etc/vault/token
-   
+
    # Verify the Infrastructure agent user can read it (skip if agent runs as root)
    sudo -u nri-agent cat /etc/vault/token
-   
+
    # Test the token is valid
    curl -H "X-Vault-Token: $(cat /etc/vault/token)" "http://127.0.0.1:8200/v1/sys/metrics?format=prometheus" | head -20
    ```
